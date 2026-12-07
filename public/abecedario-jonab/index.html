@@ -8,7 +8,7 @@
     <title>Abecedario de Jonab</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet" />
     <style>
       :root {
         color-scheme: light dark;
@@ -157,6 +157,8 @@
         font-weight: 800;
       }
       .escenario .palabra .inicial { color: #f06423; }
+      /* La "a" de rueda con palito (un solo piso), como la aprende Jonab */
+      .a-rueda { font-family: "Comic Neue", "Comic Sans MS", "Chalkboard SE", sans-serif; }
       @media (prefers-color-scheme: dark) { .escenario .palabra .inicial { color: #ffb37a; } }
       .escenario .vacio { color: var(--ink-soft); font-size: 1.3rem; font-weight: 700; padding: 30px 0; }
       .pop { animation: pop .45s ease; }
@@ -470,6 +472,15 @@
       var ELOGIOS = ["muy-bien", "excelente", "bravo", "genial", "super"];
 
       function colorDe(i) { return COLORES[i % COLORES.length]; }
+      /* Envuelve cada a/á minúscula en un span con la forma de rueda con palito */
+      function ruedaHTML(texto) {
+        var s = "";
+        for (var i = 0; i < texto.length; i++) {
+          var ch = texto.charAt(i);
+          s += (ch === "a" || ch === "á") ? '<span class="a-rueda">' + ch + "</span>" : ch;
+        }
+        return s;
+      }
       function alAzar(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
       function mezclar(arr) {
         var a = arr.slice();
@@ -44666,7 +44677,7 @@
           escenario.innerHTML =
             '<div class="letra-grande pop" style="color:' + colorDe(i) + '">' + item.l + "</div>" +
             '<div class="dibujo pop">' + item.emoji + "</div>" +
-            '<div class="palabra"><span class="inicial">' + item.palabra.charAt(0) + "</span>" + item.palabra.slice(1) + "</div>";
+            '<div class="palabra"><span class="inicial">' + item.palabra.charAt(0) + "</span>" + ruedaHTML(item.palabra.slice(1)) + "</div>";
           suena("letra-" + item.k);
         });
         rejilla.appendChild(b);
@@ -44783,7 +44794,7 @@
           b.innerHTML = '<span style="color:' + colorDe(LETRAS.indexOf(carta.item)) + '">' + carta.item.l + "</span>";
           suena("nombre-" + carta.item.k);
         } else {
-          b.innerHTML = '<span class="dibujo-carta">' + carta.item.emoji + '</span><span class="palabra-carta">' + carta.item.palabra + "</span>";
+          b.innerHTML = '<span class="dibujo-carta">' + carta.item.emoji + '</span><span class="palabra-carta">' + carta.item.palabra.charAt(0) + ruedaHTML(carta.item.palabra.slice(1)) + "</span>";
           suena("letra-" + carta.item.k);
         }
       }
@@ -44955,7 +44966,7 @@
           pal.split("").forEach(function (ch) {
             var b = document.createElement("button");
             b.type = "button";
-            b.className = "letra-toca";
+            b.className = "letra-toca" + (letraBase(ch) === "A" ? " a-rueda" : "");
             b.textContent = ch;
             b.setAttribute("aria-label", "Letra " + ch);
             var esObjetivo = letraBase(ch) === letra;
