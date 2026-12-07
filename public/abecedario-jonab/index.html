@@ -101,7 +101,7 @@
         gap: 12px;
         margin: 22px 0 26px;
       }
-      @media (min-width: 640px) { nav.juegos { grid-template-columns: repeat(4, 1fr); } }
+      @media (min-width: 640px) { nav.juegos { grid-template-columns: repeat(5, 1fr); } }
       .juego-btn {
         min-height: 92px;
         border-radius: var(--radius);
@@ -248,6 +248,69 @@
         background: transparent;
       }
 
+      /* ---------- Encuentra las letras ---------- */
+      .busca-meta {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        flex-wrap: wrap;
+        margin-bottom: 16px;
+      }
+      .busca-objetivo {
+        width: 96px; height: 96px;
+        border-radius: 28px;
+        font-size: 3.4rem;
+        font-weight: 800;
+        color: #fff;
+        box-shadow: 0 6px 0 rgba(0, 0, 0, 0.18);
+        line-height: 1;
+      }
+      .busca-objetivo:active { transform: translateY(3px); }
+      .busca-progreso {
+        font-size: 1.7rem;
+        letter-spacing: 2px;
+        min-height: 1.4em;
+        text-align: center;
+      }
+      .busca-progreso .cuenta {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: var(--ink-soft);
+        letter-spacing: 0;
+      }
+      .texto-busca {
+        background: var(--card);
+        border: 3px solid var(--line);
+        border-radius: 32px;
+        box-shadow: var(--shadow);
+        padding: 20px 12px 24px;
+        text-align: center;
+      }
+      .palabra-busca {
+        display: inline-block;
+        white-space: nowrap;
+        margin: 5px 8px;
+      }
+      .letra-toca {
+        background: transparent;
+        font-size: clamp(1.7rem, 6.5vw, 2.3rem);
+        font-weight: 800;
+        color: var(--ink);
+        min-width: 38px;
+        min-height: 54px;
+        padding: 4px 2px;
+        border-radius: 12px;
+        line-height: 1;
+      }
+      .letra-toca:active { background: var(--line); }
+      .letra-toca.encontrada {
+        background: var(--good);
+        color: #fff;
+        opacity: 1;
+      }
+
       /* ---------- Memoria ---------- */
       .memoria {
         display: grid;
@@ -319,6 +382,7 @@
         <button class="juego-btn" type="button" data-juego="escucha"><span class="icono">👂</span>Escucha y toca</button>
         <button class="juego-btn" type="button" data-juego="memoria"><span class="icono">🃏</span>Memoria</button>
         <button class="juego-btn" type="button" data-juego="sigue"><span class="icono">🚂</span>¿Qué letra sigue?</button>
+        <button class="juego-btn" type="button" data-juego="busca"><span class="icono">🔍</span>Encuentra las letras</button>
       </nav>
 
       <!-- Juego 1: Aprende las letras -->
@@ -352,6 +416,18 @@
         <div class="secuencia" id="secuencia"></div>
         <div class="opciones" id="opciones-sigue"></div>
         <p class="mensaje" id="mensaje-sigue" aria-live="polite"></p>
+      </section>
+
+      <!-- Juego 5: Encuentra las letras -->
+      <section class="juego" id="juego-busca">
+        <p class="instruccion">Toca todas las letras escondidas en el texto 🔍</p>
+        <div class="busca-meta">
+          <button class="busca-objetivo" id="btn-objetivo" type="button" aria-label="Escuchar la letra que buscas">A</button>
+          <div class="busca-progreso" id="progreso-busca" aria-live="polite"></div>
+        </div>
+        <div class="texto-busca" id="texto-busca"></div>
+        <p class="mensaje" id="mensaje-busca" aria-live="polite"></p>
+        <button class="otra-btn" id="btn-busca-otra" type="button">🔀 Otra letra</button>
       </section>
 
       <footer>Hecho con cariño para Jonab ❤️</footer>
@@ -44570,6 +44646,7 @@
           reproductor.pause();
           if (btn.getAttribute("data-juego") === "escucha") nuevaEscucha();
           if (btn.getAttribute("data-juego") === "sigue") nuevoSigue();
+          if (btn.getAttribute("data-juego") === "busca") nuevaBusca();
         });
       });
 
@@ -44776,10 +44853,155 @@
         suena("que-sigue");
       }
 
+      /* ============ Juego 5: Encuentra las letras ============ */
+      var BANCO_BUSCA = {
+        a: ["Casa", "Agua", "Gato", "Manzana", "Vaca", "Isla"],
+        b: ["Barco", "Nube", "Bola", "Bota", "Bebé"],
+        c: ["Casa", "Vaca", "Coco", "Cuna", "Cena"],
+        d: ["Dado", "Dedo", "Delfín", "Diente"],
+        e: ["Elefante", "Queso", "Mesa", "Perro", "Tren"],
+        f: ["Flor", "Foca", "Fiesta", "Elefante"],
+        g: ["Gato", "Agua", "Globo", "Gorra"],
+        h: ["Huevo", "Hoja", "Hielo", "Helado"],
+        i: ["Isla", "Jirafa", "Piña", "Niño"],
+        j: ["Jirafa", "Ojo", "Conejo", "Jugo"],
+        k: ["Koala", "Kiwi", "Kilo"],
+        l: ["León", "Sol", "Luna", "Flor", "Isla"],
+        m: ["Manzana", "Mamá", "Mesa", "Mono", "Mano"],
+        n: ["Nube", "León", "Luna", "Ratón", "Tren"],
+        enie: ["Ñandú", "Niño", "Piña", "Uña"],
+        o: ["Oso", "Ojo", "Sol", "Mono", "Koala"],
+        p: ["Perro", "Papá", "Sopa", "Piña", "Zapato"],
+        q: ["Queso", "Quince", "Quieto"],
+        r: ["Ratón", "Perro", "Flor", "Tren", "Gorra"],
+        s: ["Sol", "Casa", "Queso", "Mesa", "Isla"],
+        t: ["Gato", "Tren", "Zapato", "Bota", "Ratón"],
+        u: ["Uvas", "Nube", "Luna", "Cuna"],
+        v: ["Vaca", "Avión", "Uvas", "Nieve"],
+        w: ["Waffle", "Kiwi", "Sandwich"],
+        x: ["Xilófono", "Taxi", "Examen"],
+        y: ["Yoyo", "Playa", "Rayo", "Yogur"],
+        z: ["Zapato", "Zorro", "Zapote"]
+      };
+      var textoBuscaEl = document.getElementById("texto-busca");
+      var mensajeBusca = document.getElementById("mensaje-busca");
+      var progresoBusca = document.getElementById("progreso-busca");
+      var btnObjetivo = document.getElementById("btn-objetivo");
+      var indiceBusca = 0;
+      var objetivoBusca = null;
+      var totalBusca = 0;
+      var encontradasBusca = 0;
+
+      function letraBase(ch) {
+        var u = ch.toUpperCase();
+        var mapa = { "Á": "A", "É": "E", "Í": "I", "Ó": "O", "Ú": "U", "Ü": "U" };
+        return mapa[u] || u;
+      }
+      function cuentaLetra(palabra, letra) {
+        var n = 0;
+        for (var i = 0; i < palabra.length; i++) {
+          if (letraBase(palabra.charAt(i)) === letra) n++;
+        }
+        return n;
+      }
+      function actualizarProgresoBusca() {
+        var s = "";
+        for (var i = 0; i < totalBusca; i++) s += i < encontradasBusca ? "⭐" : "☆";
+        var faltan = totalBusca - encontradasBusca;
+        progresoBusca.innerHTML = s + '<span class="cuenta">' +
+          (faltan > 0 ? "Te faltan " + faltan + (faltan === 1 ? " letra " : " letras ") + objetivoBusca.l : "¡Las encontraste todas!") +
+          "</span>";
+      }
+      function nuevaBusca() {
+        objetivoBusca = LETRAS[indiceBusca % LETRAS.length];
+        var letra = objetivoBusca.l;
+        mensajeBusca.textContent = "";
+        btnObjetivo.textContent = letra;
+        btnObjetivo.style.background = colorDe(LETRAS.indexOf(objetivoBusca));
+        btnObjetivo.setAttribute("aria-label", "Escuchar la letra " + letra);
+
+        // Palabras con la letra buscada: hasta juntar al menos 4 apariciones
+        var banco = mezclar(BANCO_BUSCA[objetivoBusca.k] || [objetivoBusca.palabra]);
+        var palabras = [];
+        var cuenta = 0;
+        var i = 0;
+        while (cuenta < 4 && palabras.length < 5 && i < banco.length * 2) {
+          var w = banco[i % banco.length];
+          i++;
+          palabras.push(w);
+          cuenta += cuentaLetra(w, letra);
+        }
+        // Relleno: palabras sin la letra buscada
+        var pool = [];
+        LETRAS.forEach(function (x) { pool.push(x.palabra); });
+        Object.keys(BANCO_BUSCA).forEach(function (k) {
+          BANCO_BUSCA[k].forEach(function (pal) { pool.push(pal); });
+        });
+        pool = mezclar(pool.filter(function (pal, idx, arr) {
+          return arr.indexOf(pal) === idx && cuentaLetra(pal, letra) === 0 && palabras.indexOf(pal) === -1;
+        }));
+        while (palabras.length < 11 && pool.length) palabras.push(pool.pop());
+        palabras = mezclar(palabras);
+
+        totalBusca = 0;
+        palabras.forEach(function (pal) { totalBusca += cuentaLetra(pal, letra); });
+        encontradasBusca = 0;
+        actualizarProgresoBusca();
+
+        textoBuscaEl.innerHTML = "";
+        palabras.forEach(function (pal) {
+          var span = document.createElement("span");
+          span.className = "palabra-busca";
+          pal.split("").forEach(function (ch) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "letra-toca";
+            b.textContent = ch;
+            b.setAttribute("aria-label", "Letra " + ch);
+            var esObjetivo = letraBase(ch) === letra;
+            b.addEventListener("click", function () {
+              if (b.classList.contains("encontrada")) return;
+              if (esObjetivo) {
+                b.classList.add("encontrada", "pop");
+                b.disabled = true;
+                encontradasBusca++;
+                actualizarProgresoBusca();
+                if (encontradasBusca === totalBusca) {
+                  mensajeBusca.textContent = "🎉 ¡Encontraste todas las letras " + letra + "!";
+                  elogio();
+                  confeti();
+                  ganaEstrella();
+                  indiceBusca++;
+                  setTimeout(nuevaBusca, 3400);
+                } else {
+                  suena("nombre-" + objetivoBusca.k);
+                }
+              } else {
+                b.classList.remove("sacudir");
+                void b.offsetWidth;
+                b.classList.add("sacudir");
+                suena("otra-vez");
+              }
+            });
+            span.appendChild(b);
+          });
+          textoBuscaEl.appendChild(span);
+        });
+        suena("nombre-" + objetivoBusca.k);
+      }
+      btnObjetivo.addEventListener("click", function () {
+        if (objetivoBusca) suena("nombre-" + objetivoBusca.k);
+      });
+      document.getElementById("btn-busca-otra").addEventListener("click", function () {
+        indiceBusca++;
+        nuevaBusca();
+      });
+
       /* ============ Arranque ============ */
       nuevaMemoria();
       nuevoSigue();
       nuevaEscucha();
+      nuevaBusca();
     </script>
   </body>
 </html>
