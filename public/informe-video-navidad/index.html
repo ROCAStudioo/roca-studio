@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<base href="/informe-video-navidad/">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Informe de desempeño en Facebook — Mensaje navideño Mtro. Omar</title>
+<meta property="og:title" content="Informe de desempeño en Facebook — Mensaje navideño Mtro. Omar">
+<meta property="og:description" content="8,197 vistas, 882 interacciones, 161 compartidos. Análisis completo con gráficos interactivos.">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--bg:#0b0f19;--bg2:#0f1525;--card:#141c2e;--card2:#182035;--border:#1e2d45;
+--red:#e63946;--blue:#4895ef;--green:#2ec4b6;--orange:#f4a261;--cyan:#4cc9f0;--gold:#ffd700;
+--text:#edf2f4;--muted:#8d99ae;--dim:#5c6b7a}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.03) 2px,rgba(0,0,0,.03) 4px);pointer-events:none;z-index:9999}
+.top-bar{position:sticky;top:0;z-index:1000;display:flex;justify-content:space-between;align-items:center;padding:10px 24px;background:rgba(11,15,25,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+.status{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:700}
+.status::before{content:'';width:8px;height:8px;background:var(--green);border-radius:50%;animation:pulse 1.5s ease-in-out infinite;box-shadow:0 0 8px var(--green)}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.82)}}
+.wrap{max-width:1080px;margin:0 auto;padding:44px 22px 70px}
+.hero{background:linear-gradient(135deg,var(--card),var(--bg2));border:1px solid var(--border);border-bottom:5px solid var(--orange);border-radius:14px;padding:38px 34px;display:flex;gap:30px;align-items:center;flex-wrap:wrap;animation:fadeUp .8s ease both}
+.hero img{width:170px;height:170px;object-fit:cover;border-radius:12px;border:2px solid var(--border);transition:transform .4s}
+.hero img:hover{transform:scale(1.04) rotate(-1deg)}
+.hero h1{font-size:clamp(26px,4.5vw,40px);line-height:1.2}
+.hero .sub{color:var(--cyan);font-size:clamp(15px,2.4vw,19px);margin-top:8px}
+.meta{color:var(--muted);margin:26px 2px;font-size:15px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:10px 0 8px}
+.kpi{background:var(--card);border:1px solid var(--border);border-top:3px solid var(--orange);border-radius:10px;padding:20px 10px;text-align:center;transition:transform .3s,box-shadow .3s}
+.kpi:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.45)}
+.kpi .num{font-size:34px;font-weight:800;color:var(--orange);font-variant-numeric:tabular-nums}
+.kpi .lab{color:var(--muted);font-size:13px}
+section{margin-top:52px;opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+section.visible{opacity:1;transform:none}
+h2{color:var(--green);font-size:24px;border-bottom:2px solid var(--orange);padding-bottom:8px;margin-bottom:20px}
+p{margin:14px 0;color:#dbe4ea}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px;margin:18px 0;transition:border-color .3s}
+.card:hover{border-color:#2a3f5f}
+.chart-box{position:relative;height:340px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:15px}
+th{background:var(--bg2);text-align:left;padding:11px 14px;border-bottom:2px solid var(--orange)}
+td{padding:10px 14px;border-bottom:1px solid var(--border)}
+tr:nth-child(even) td{background:var(--card2)}
+tbody tr{transition:background .2s}
+tbody tr:hover td{background:#1d2947}
+.candidatos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:20px 0}
+.cand{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;text-align:center;transition:transform .35s,box-shadow .35s}
+.cand:hover{transform:translateY(-7px) scale(1.02);box-shadow:0 16px 34px rgba(0,0,0,.5)}
+.cand img{width:100%;height:150px;object-fit:cover;display:block;transition:transform .5s}
+.cand:hover img{transform:scale(1.08)}
+.cand .nom{font-weight:700;padding:12px 6px 0}
+.cand .tot{color:var(--muted);padding-bottom:14px;font-size:14px}
+.cand.ganador{border-color:var(--orange)}
+.cand.ganador .tot{color:var(--orange);font-weight:700}
+.nota{color:var(--muted);font-style:italic;font-size:14px}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+@keyframes fadeUp{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--orange));width:0;z-index:1001}
+footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:640px){.chart-box{height:280px}.hero{padding:26px 20px}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="top-bar"><span class="status">Informe · Facebook</span><span>SNTE 51 · Diciembre 2026</span></div>
+<div class="wrap">
+
+<header class="hero">
+  <img src="fotos/thumb-omar.jpg" alt="Mtro. Omar Castañeda Ramiro">
+  <div>
+    <h1>Informe de desempeño en Facebook</h1>
+    <div class="sub">Mensaje navideño del Mtro. Omar Castañeda Ramiro</div>
+  </div>
+</header>
+<p class="meta">Publicado el jueves 24 de diciembre de 2026 a las 8:13 a. m. en la página
+<a href="https://facebook.com/oficialmtroomar">facebook.com/oficialmtroomar</a>.<br>
+Datos consultados el martes 29 de diciembre de 2026 a las 2:20 p. m. (5 días de publicación).
+Comparativo con candidatos y análisis del perfil: corte del 28 de diciembre de 2026.</p>
+
+<div class="kpis">
+  <div class="kpi"><div class="num" data-count="8197">0</div><div class="lab">Vistas</div></div>
+  <div class="kpi"><div class="num" data-count="4835">0</div><div class="lab">Espectadores únicos</div></div>
+  <div class="kpi"><div class="num" data-count="882">0</div><div class="lab">Interacciones</div></div>
+  <div class="kpi"><div class="num" data-count="161">0</div><div class="lab">Compartidos</div></div>
+</div>
+
+<section><h2>Resumen ejecutivo</h2>
+<p>El video alcanzó <b>8,197 vistas</b> de <b>4,835 espectadores únicos</b>, todo de forma orgánica y sin pauta publicitaria. Tres de cada cuatro vistas provinieron de personas que no siguen la página, lo que indica que el contenido salió de su círculo habitual y fue recomendado por Facebook a audiencia nueva. Se registraron <b>882 interacciones</b> y <b>17 seguidores netos nuevos</b>. Entre los cinco videos navideños comparados, fue el de mayor activación, con 611 interacciones públicas al corte del 28 de diciembre. El área de oportunidad es la retención: el promedio de visualización fue de 12 segundos y solo el 2.02 % vio el video completo.</p></section>
+
+<section><h2>1. Alcance</h2>
+<div class="card"><div class="chart-box"><canvas id="ch-seguidores"></canvas></div></div>
+<table><tr><th>Indicador</th><th>Valor</th></tr>
+<tr><td>Vistas totales</td><td>8,197</td></tr>
+<tr><td>Espectadores únicos</td><td>4,835</td></tr>
+<tr><td>Vistas de no seguidores</td><td>6,151 (75.70 %)</td></tr>
+<tr><td>Vistas de seguidores</td><td>1,974 (24.30 %)</td></tr>
+<tr><td>Vistas orgánicas / pagadas</td><td>8,197 / 0</td></tr>
+<tr><td>Seguidores netos nuevos</td><td>17</td></tr>
+<tr><td>Seguidores de la página</td><td>638</td></tr></table></section>
+
+<section><h2>2. Interacción</h2>
+<div class="card"><div class="chart-box"><canvas id="ch-interaccion"></canvas></div></div>
+<p class="nota">* Comentarios incluyendo respuestas; 71 comentarios principales.</p>
+<table><tr><th>Indicador</th><th>Valor</th></tr>
+<tr><td>Interacciones totales</td><td>882 (1,420 incluyendo clics)</td></tr>
+<tr><td>Clics</td><td>539</td></tr>
+<tr><td>Reacciones</td><td>323 (270 Me gusta, 52 Me encanta, 1 Me divierte)</td></tr>
+<tr><td>Comentarios</td><td>140 (71 principales)</td></tr>
+<tr><td>Compartidos</td><td>161</td></tr>
+<tr><td>Guardados</td><td>6</td></tr>
+<tr><td>Tasa de interacción</td><td>18.41 %</td></tr>
+<tr><td>Tasa de reacción / comentarios / compartidos</td><td>11.83 % / 3.14 % / 3.33 %</td></tr>
+<tr><td>Comentarios negativos registrados</td><td>0</td></tr></table>
+<p>Los comentarios fueron casi en su totalidad felicitaciones y bendiciones, con saludos desde la Mixteca Poblana y uno desde Cuba; entre los 40 más recientes solo se encontró un comentario negativo. La actividad fue más intensa el 24 y 25 de diciembre y continuó del 26 al 28. Casi todos los comentarios recibieron respuesta de la cuenta, práctica que favorece el alcance.</p></section>
+
+<section><h2>3. Origen de las vistas</h2>
+<div class="card"><div class="chart-box"><canvas id="ch-origen"></canvas></div></div>
+<p>El 65 % de las vistas (5,307) llegó por sugerencia de Facebook, es decir, el algoritmo recomendó el video a personas que no siguen la página. Los enlaces compartidos aportaron 1,206 vistas (15 %) y la búsqueda, 630 (8 %).</p></section>
+
+<section><h2>4. Audiencia por edad y sexo</h2>
+<div class="card"><div class="chart-box"><canvas id="ch-edad"></canvas></div></div>
+<p>El núcleo de la audiencia se ubica entre los 25 y los 54 años, con mayoría de mujeres en todos los rangos. El grupo más activo fue el de 35 a 44 años (2,435 vistas), seguido por el de 45 a 54 (2,179) y el de 25 a 34 (1,807).</p></section>
+
+<section><h2>5. Geografía de los seguidores</h2>
+<div class="card"><div class="chart-box"><canvas id="ch-ciudades"></canvas></div></div>
+<p>Facebook no proporciona el desglose geográfico de las vistas de este video; la gráfica corresponde a los 638 seguidores de la página, entre ellos 1 seguidor desde Cuba. Como el 75.70 % de las vistas fueron de no seguidores, el alcance real del video llegó a más lugares que los aquí listados.</p></section>
+
+<section><h2>6. Retención del video</h2>
+<table><tr><th>Indicador</th><th>Valor</th></tr>
+<tr><td>Tiempo total visto</td><td>23 h 52 min 8 s</td></tr>
+<tr><td>Promedio por vista</td><td>12 segundos</td></tr>
+<tr><td>Porcentaje promedio visto</td><td>13.39 %</td></tr>
+<tr><td>Finalización (video completo)</td><td>2.02 %</td></tr>
+<tr><td>Tasa de visualización</td><td>44.33 %</td></tr></table></section>
+
+<section><h2>7. Origen del video y responsabilidad por función</h2>
+<p>El video se originó el 23 de diciembre, a partir de la solicitud de un mensaje del Director para el 24 de diciembre. El Lic. Pastor llamó a Chrystian, de Roca Studio, solicitando algo para esa fecha; Roca Studio envió primero un flyer. El Mtro. Raúl volvió a llamar para solicitar un video y reenvió el guion elaborado por la Lic. Marta y la Lic. Nancy. El guion se resumió y, al final, el Mtro. Omar Castañeda planteó su propia idea, que fue la que quedó. José, de Roca Studio, grabó y editó el video; el Mtro. Omar dio el visto bueno. La difusión entre compañeros, con la invitación a compartir, correspondió al Mtro. Raúl y al Lic. Pastor.</p>
+<table><tr><th>Función</th><th>Responsable</th></tr>
+<tr><td>Gestión inicial</td><td>Lic. Pastor</td></tr>
+<tr><td>Definición del formato en video y enlace</td><td>Mtro. Raúl</td></tr>
+<tr><td>Guion base</td><td>Lic. Marta y Lic. Nancy</td></tr>
+<tr><td>Idea y guion final</td><td>Mtro. Omar Castañeda</td></tr>
+<tr><td>Grabación y edición</td><td>José, de Roca Studio</td></tr>
+<tr><td>Aprobación final</td><td>Mtro. Omar Castañeda</td></tr>
+<tr><td>Coordinación de difusión</td><td>Mtro. Raúl y Lic. Pastor</td></tr></table></section>
+
+<section><h2>8. Lugar entre los videos del perfil</h2>
+<p>Entre los 16 videos visibles del perfil (17 de septiembre–24 de diciembre), el video del 24 ocupó el <b>primer lugar en compartidos</b> (160; el segundo, la inauguración de los Encuentros Deportivos y Culturales, tuvo 92), el primer lugar en comentarios totales e interacciones públicas, el segundo en reacciones (312, detrás de los 339 de la inauguración) y empató el tercer lugar en vistas públicas aproximadas (7,700, igual que el video del Fondo de Ahorro en Venustiano Carranza), por debajo de Trail Running 8K Cuetzalan (12,000) y del básquetbol varonil de Cuetzalan (10,000). Según el Panel para creadores, se clasificó cuarto entre los últimos 10 contenidos en visualizaciones. En los últimos 90 días el perfil acumuló 156,428 visualizaciones y alrededor de 54 mil espectadores, 86 % de no seguidores; los 17 seguidores nuevos del video son el 31.5 % de los 54 del panel general.</p></section>
+
+<section><h2>9. Comparativo con los demás candidatos</h2>
+<p>Se compararon los cinco videos navideños públicos, con corte común el 28 de diciembre a las 10:07 a. m. (cifras de ese corte; las secciones anteriores usan el corte del 29 de diciembre). Omar publicó el 24 a las 8:13 a. m.; Salvador Torres Castillo, el mismo día a las 9:02 a. m.; Arturo Hernández, el 24 a las 7:44 p. m.; Rafael Téllez, el 23 a las 8:08 a. m.; y Felipe Neri, el 22 a las 8:59 p. m.</p>
+<div class="candidatos">
+  <div class="cand ganador"><img src="fotos/thumb-omar.jpg" alt="Omar Castañeda"><div class="nom">Omar Castañeda</div><div class="tot">611 interacciones</div></div>
+  <div class="cand"><img src="fotos/thumb-rafael.jpg" alt="Rafael Téllez"><div class="nom">Rafael Téllez</div><div class="tot">471 interacciones</div></div>
+  <div class="cand"><img src="fotos/thumb-salvador.jpg" alt="Salvador Torres"><div class="nom">Salvador Torres</div><div class="tot">388 interacciones</div></div>
+  <div class="cand"><img src="fotos/thumb-felipe.jpg" alt="Felipe Neri"><div class="nom">Felipe Neri</div><div class="tot">184 interacciones</div></div>
+  <div class="cand"><img src="fotos/thumb-arturo.jpg" alt="Arturo Hernández"><div class="nom">Arturo Hernández</div><div class="tot">29 interacciones</div></div>
+</div>
+<div class="card"><div class="chart-box"><canvas id="ch-candidatos"></canvas></div></div>
+<table><tr><th>Candidato (audiencia)</th><th>Reacc. / Coment. / Compart. / Total</th></tr>
+<tr><td>Omar Castañeda (636 seguidores)</td><td>312 / 139 / 160 / 611</td></tr>
+<tr><td>Rafael Téllez (2,658 seguidores)</td><td>362 / 70 / 39 / 471</td></tr>
+<tr><td>Salvador Torres Castillo (1,684)</td><td>268 / 108 / 12 / 388</td></tr>
+<tr><td>Felipe Neri (300 amigos)</td><td>103 / 59 / 22 / 184</td></tr>
+<tr><td>Arturo Hernández (3,292 seguidores)</td><td>25 / 2 / 2 / 29</td></tr></table>
+<p>Omar superó a Rafael por 140 interacciones (+29.7 %) y a Salvador por 223 (+57.5 %), pese a publicar después que Rafael. Su ritmo fue de 149.8 interacciones por día, por encima de Salvador (95.9) y Rafael (92.7). Concentró el 68.1 % de los 235 compartidos de los cinco videos; los otros cuatro sumaron 75. Rafael lideró solo las reacciones absolutas (362).</p>
+<div class="card"><div class="chart-box"><canvas id="ch-tasa"></canvas></div></div>
+<p>Al ajustar por audiencia propia, las interacciones de Omar equivalen al 96.1 % de su base de 636 seguidores: 1.57 veces la tasa de Felipe Neri (61.3 %), 4.17 veces la de Salvador (23.0 %) y 5.42 veces la de Rafael (17.7 %). Una audiencia mayor no se tradujo en mayor activación proporcional: Arturo Hernández, con 3,292 seguidores, registró 0.9 %. Nota: en Felipe Neri el denominador son amigos; en los demás, seguidores.</p></section>
+
+<section><h2>10. Conclusiones y recomendaciones</h2>
+<p><b>Conclusiones.</b> En alcance e interacción el desempeño fue fuerte: 161 compartidos (casi uno por cada dos reacciones), una tasa de interacción de 18.41 % y una audiencia mayoritariamente nueva. Fue el video de mayor respuesta entre los comparados y el más compartido y comentado del perfil visible. La debilidad es la retención, con un promedio de 12 segundos por vista.</p>
+<p><b>Recomendaciones:</b> (1) que el mensaje de fin de año sea más corto; (2) colocar lo más emotivo en los primeros 10 segundos; (3) seguir respondiendo los comentarios, en especial en las primeras 24–48 horas; (4) mantener la publicación a las 6:00 a. m., horario que ha funcionado para la página; (5) planear la difusión desde el origen, definiendo quién comparte y en qué grupos; y (6) invitar explícitamente a seguir la página para convertir espectadores en seguidores.</p></section>
+
+<section><h2>11. Actualización al 29 de diciembre y contenido de cada video</h2>
+<p>El 29 de diciembre de 2026 a las 4:11 p. m. se ingresó directamente a cada uno de los cinco enlaces de las fuentes para verificar su estado actual. Las reacciones y los comentarios principales observados fueron los siguientes (los compartidos de los demás perfiles no son públicos en la consulta, por lo que el comparativo de compartidos se mantiene con el corte del 28 de diciembre):</p>
+<table><tr><th>Candidato</th><th>Reacciones / comentarios principales (29 dic)</th></tr>
+<tr><td>Omar Castañeda Ramiro</td><td>323 (270 Me gusta, 52 Me encanta, 1 Me divierte) / 71</td></tr>
+<tr><td>Rafael Téllez (Rafa Tellez Cordobes)</td><td>368 (294 Me gusta, 73 Me encanta, 1 Me divierte) / 70</td></tr>
+<tr><td>Salvador Torres Castillo («Conta Chava»)</td><td>278 (240 Me gusta, 38 Me encanta) / 56</td></tr>
+<tr><td>Felipe Neri Morán Alvarez</td><td>104 (91 Me gusta, 13 Me encanta) / 41</td></tr>
+<tr><td>Arturo Hernández Hernández</td><td>25 (24 Me gusta, 1 Me encanta) / 2</td></tr></table>
+<p>Entre el corte del 28 y la verificación del 29, Omar sumó 11 reacciones y 1 comentario principal; Rafael, 6 reacciones; Salvador, 10 reacciones y 4 comentarios principales; Felipe, 1 reacción y 1 comentario principal; Arturo se mantuvo igual. El orden general no cambió: Omar sigue primero en comentarios y compartidos, y segundo en reacciones.</p>
+<p><b>Contenido de cada mensaje.</b> Omar Castañeda (24 dic, 8:13 a. m.): reflexión desde Zacapoaxtla sobre los símbolos navideños —la estrella, el árbol, las campanas, los regalos y el nacimiento— con hashtags #SNTE51 y #UnidosHacemosEquipo. Rafael Téllez (23 dic, 8:08 a. m.): agradecimiento por la dedicación y el compromiso del magisterio, con #UnoSomosTodosYTodosSomosUno y #QueAlSNTE51LeVayaBien. Salvador Torres Castillo, «Conta Chava» (24 dic, 9:02 a. m.): pausa para agradecer a quienes sostienen las aulas, con #Navidad2026 y #ComunidadEducativa. Felipe Neri (22 dic, 8:59 p. m.): mensaje breve sobre la Navidad como renacer, soñar y esperanza, con la frase «con la fuerza de la razón para hacer que las cosas sucedan». Arturo Hernández (24 dic, 7:44 p. m.): texto emotivo sobre los abrazos y quienes extrañan a alguien en la mesa; en la consulta no se obtuvo transcripción de su video.</p></section>
+
+<section><h2>12. Fuentes y enlaces consultados</h2>
+<p>Datos de la publicación del Mtro. Omar: estadísticas de la página de Facebook (facebook.com/oficialmtroomar), consultadas el 29 de diciembre de 2026. Comparativo con candidatos, análisis del perfil y origen del video: documento «Análisis del video del 24 de diciembre de 2026», del Lic. Pastor, con corte de datos públicos del 28 de diciembre de 2026 y capturas del Panel para creadores proporcionadas ese día.</p>
+<table><tr><th>Video</th><th>Enlace</th></tr>
+<tr><td>Omar Castañeda Ramiro</td><td><a href="https://facebook.com/reel/30096492276635697">facebook.com/reel/30096492276635697</a></td></tr>
+<tr><td>Rafael Tellez</td><td><a href="https://facebook.com/reel/4418159818444922">facebook.com/reel/4418159818444922</a></td></tr>
+<tr><td>Felipe Neri</td><td><a href="https://facebook.com/reel/1526191456058007">facebook.com/reel/1526191456058007</a></td></tr>
+<tr><td>Salvador Torres Castillo</td><td><a href="https://facebook.com/reel/3060261617639912">facebook.com/reel/3060261617639912</a></td></tr>
+<tr><td>Arturo Hernández</td><td><a href="https://facebook.com/reel/2187332278553110">facebook.com/reel/2187332278553110</a></td></tr></table>
+<p class="nota">Nota final: las cifras públicas de Facebook cambian con el tiempo. Este informe describe el desempeño observado a los cortes indicados; una actualización posterior puede modificar totales, tasas y lugares relativos.</p></section>
+
+<footer><span>Informe de desempeño en Facebook — Mensaje navideño del Mtro. Omar Castañeda Ramiro</span><span>ROCA Studio</span></footer>
+</div>
+
+<script>
+Chart.defaults.color='#8d99ae';
+Chart.defaults.borderColor='#1e2d45';
+Chart.defaults.font.family="'Segoe UI',system-ui,sans-serif";
+const anim={duration:1600,easing:'easeOutQuart'};
+const charts={};
+function crear(id,cfg){const el=document.getElementById(id);if(!el)return;
+  new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){charts[id]=new Chart(el,cfg);o.disconnect()}},{threshold:.35}).observe(el);}
+const barras=(labels,data,colors,titulo,extra={})=>({type:'bar',
+  data:{labels,datasets:[{data,backgroundColor:colors,borderRadius:7,hoverBackgroundColor:colors.map(c=>c+'cc')}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:anim,
+    plugins:{legend:{display:false},title:{display:true,text:titulo,color:'#edf2f4',font:{size:16,weight:'bold'},align:'start'},
+      tooltip:{backgroundColor:'#0f1525',borderColor:'#2a3f5f',borderWidth:1,titleColor:'#edf2f4',callbacks:{label:c=>' '+c.parsed.y.toLocaleString('es-MX')+(extra.sufijo||'')}}},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString('es-MX')+(extra.sufijo||'')}}}}});
+
+crear('ch-seguidores',{type:'doughnut',
+  data:{labels:['No seguidores: 6,151 (75.70 %)','Seguidores: 1,974 (24.30 %)'],
+        datasets:[{data:[6151,1974],backgroundColor:['#f4a261','#2ec4b6'],borderColor:'#141c2e',borderWidth:3,hoverOffset:14}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:{animateRotate:true,duration:1800,easing:'easeOutQuart'},cutout:'58%',
+    plugins:{legend:{position:'bottom',labels:{color:'#edf2f4',padding:16}},
+      title:{display:true,text:'Vistas por tipo de audiencia — 8,197 vistas',color:'#edf2f4',font:{size:16,weight:'bold'},align:'start'},
+      tooltip:{backgroundColor:'#0f1525',borderColor:'#2a3f5f',borderWidth:1}}}});
+crear('ch-interaccion',barras(['Reacciones','Compartidos','Comentarios*','Guardados'],[323,161,140,6],
+  ['#4895ef','#f4a261','#2ec4b6','#5c6b7a'],'Interacciones por tipo'));
+crear('ch-origen',barras(['Sugeridos','Enlaces compartidos','Búsqueda','Sin clasificar'],[5307,1206,630,982],
+  ['#f4a261','#2ec4b6','#4895ef','#5c6b7a'],'Origen de las 8,197 vistas'));
+crear('ch-edad',{type:'bar',
+  data:{labels:['13-17','18-24','25-34','35-44','45-54','55-64','65+'],
+    datasets:[{label:'Mujeres',data:[24,149,1213,1505,1311,508,199],backgroundColor:'#f4a261',borderRadius:5},
+              {label:'Hombres',data:[18,98,594,930,868,348,168],backgroundColor:'#2ec4b6',borderRadius:5}]},
+  options:{responsive:true,maintainAspectRatio:false,animation:anim,
+    plugins:{legend:{labels:{color:'#edf2f4'}},
+      title:{display:true,text:'Vistas por edad y sexo',color:'#edf2f4',font:{size:16,weight:'bold'},align:'start'},
+      tooltip:{backgroundColor:'#0f1525',borderColor:'#2a3f5f',borderWidth:1,callbacks:{label:c=>' '+c.dataset.label+': '+c.parsed.y.toLocaleString('es-MX')}}},
+    scales:{x:{grid:{display:false}},y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString('es-MX')}}}}});
+crear('ch-ciudades',{type:'bar',
+  data:{labels:['Puebla','Tehuacán','Zacapoaxtla','Huauchinango','Chilpancingo','Teziutlán','Zacatlán','Tlatlauquitepec','Cuetzalan','Atlixco'],
+    datasets:[{data:[191,68,49,48,14,13,13,12,10,8],
+      backgroundColor:['#4895ef','#4895ef','#2ec4b6','#4895ef','#4895ef','#4895ef','#4895ef','#4895ef','#4895ef','#4895ef'],borderRadius:6}]},
+  options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,animation:anim,
+    plugins:{legend:{display:false},
+      title:{display:true,text:'Seguidores de la página por ciudad (638 en total)',color:'#edf2f4',font:{size:16,weight:'bold'},align:'start'},
+      tooltip:{backgroundColor:'#0f1525',borderColor:'#2a3f5f',borderWidth:1,callbacks:{label:c=>' '+c.parsed.x+' seguidores'}}},
+    scales:{y:{grid:{display:false}},x:{beginAtZero:true}}}});
+crear('ch-candidatos',barras(['Omar Castañeda','Rafael Téllez','Salvador Torres','Felipe Neri','Arturo Hernández'],
+  [611,471,388,184,29],['#f4a261','#2a3f5f','#2a3f5f','#2a3f5f','#2a3f5f'],
+  'Interacciones públicas totales por candidato (corte 28 dic)'));
+crear('ch-tasa',barras(['Omar Castañeda','Felipe Neri','Salvador Torres','Rafael Téllez','Arturo Hernández'],
+  [96.1,61.3,23.0,17.7,0.9],['#2ec4b6','#2a3f5f','#2a3f5f','#2a3f5f','#2a3f5f'],
+  'Interacciones totales como % de la audiencia propia',{sufijo:' %'}));
+
+// Contadores animados
+document.querySelectorAll('.num').forEach(el=>{
+  const fin=+el.dataset.count,ini=performance.now(),dur=1800;
+  (function paso(t){const p=Math.min((t-ini)/dur,1),e=1-Math.pow(1-p,4);
+    el.textContent=Math.round(fin*e).toLocaleString('es-MX');
+    if(p<1)requestAnimationFrame(paso)})(ini);
+});
+// Aparición al hacer scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+// Barra de progreso de lectura
+addEventListener('scroll',()=>{const h=document.documentElement;
+  document.getElementById('progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'});
+</script>
+</body>
+</html>
