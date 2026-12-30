@@ -293,7 +293,7 @@ setInterval(()=>{Object.values(charts).forEach(ch=>{
   if(r.top<innerHeight&&r.bottom>0){ch.reset();ch.update();}
 });},6500);
 // Puerta con contrasena (huella SHA-256)
-const HASH='784b42d4c303fd3618e25a8e9c6197b76cd714cdb562c047a00f02719096c0bc';
+const HASH='bbb1d3ec36b8f72d9631bd20af1ab175efba3dd8f977c4c83d41d9edeffe50e5';
 async function abrir(){const v=document.getElementById('gate-pass').value;
   const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
   const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
