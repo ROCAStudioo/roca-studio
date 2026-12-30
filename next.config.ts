@@ -17,6 +17,10 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       {
+        source: "/informe-video-navidad",
+        destination: "/informe-video-navidad/index.html",
+      },
+      {
         // /invitacion/nombre -> sirve /invitaciones/nombre/index.html
         source: "/invitacion/:slug",
         destination: "/invitaciones/:slug/index.html",

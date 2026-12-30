@@ -61,9 +61,39 @@ a:hover{text-decoration:underline}
 .progress{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--green),var(--orange));width:0;z-index:1001}
 footer{margin-top:60px;padding-top:18px;border-top:1px solid var(--border);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:640px){.chart-box{height:280px}.hero{padding:26px 20px}}
+
+.kpi{animation:flota 3.2s ease-in-out infinite}
+.kpi:nth-child(2){animation-delay:.4s}.kpi:nth-child(3){animation-delay:.8s}.kpi:nth-child(4){animation-delay:1.2s}
+@keyframes flota{0%,100%{transform:translateY(0);box-shadow:0 0 0 rgba(244,162,97,0)}50%{transform:translateY(-6px);box-shadow:0 14px 30px rgba(0,0,0,.45),0 0 22px rgba(244,162,97,.14)}}
+.kpi .num{background:linear-gradient(90deg,#f4a261,#ffd700,#f4a261);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brillo 2.6s linear infinite}
+@keyframes brillo{to{background-position:-200% 0}}
+.hero{animation:fadeUp .8s ease both,respira 5s ease-in-out 1s infinite}
+@keyframes respira{0%,100%{box-shadow:0 0 0 rgba(76,201,240,0)}50%{box-shadow:0 0 34px rgba(76,201,240,.13)}}
+h2{position:relative}
+h2::after{content:'';position:absolute;left:0;bottom:-2px;height:2px;width:70px;background:var(--green);animation:corre 3.4s ease-in-out infinite}
+@keyframes corre{0%,100%{left:0}50%{left:calc(100% - 70px)}}
+#gate{position:fixed;inset:0;z-index:10000;background:radial-gradient(ellipse at center,#0f1525,#0b0f19 70%);display:flex;align-items:center;justify-content:center;padding:22px}
+.gate-card{background:var(--card);border:1px solid var(--border);border-top:4px solid var(--orange);border-radius:14px;padding:38px 32px;max-width:400px;width:100%;text-align:center;animation:fadeUp .7s ease both}
+.gate-card h1{font-size:22px;margin-bottom:8px}
+.gate-card p{color:var(--muted);font-size:14px}
+.gate-card input{width:100%;margin:20px 0 12px;padding:14px;border-radius:9px;border:1px solid var(--border);background:var(--bg2);color:var(--text);font-size:17px;text-align:center;letter-spacing:1px;outline:none}
+.gate-card input:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(244,162,97,.18)}
+.gate-card button{width:100%;padding:14px;border:0;border-radius:9px;background:linear-gradient(135deg,var(--orange),#e07a2f);color:#141c2e;font-size:16px;font-weight:800;cursor:pointer;letter-spacing:1px}
+.gate-card button:hover{filter:brightness(1.1)}
+#gate-error{color:var(--red);min-height:22px;font-size:14px;margin-top:10px}
+.shake{animation:shake .45s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}
 </style>
 </head>
 <body>
+<div id="gate"><div class="gate-card" id="gate-card">
+<div class="status" style="justify-content:center;margin-bottom:14px">Acceso restringido</div>
+<h1>Informe de desempeño en Facebook</h1>
+<p>Mensaje navideño del Mtro. Omar Castañeda Ramiro.<br>Ingresa la contraseña para ver el informe.</p>
+<input type="password" id="gate-pass" placeholder="Contraseña" autocomplete="current-password">
+<button id="gate-btn">ENTRAR</button>
+<div id="gate-error"></div>
+</div></div>
 <div class="progress" id="progress"></div>
 <div class="top-bar"><span class="status">Informe · Facebook</span><span>SNTE 51 · Diciembre 2026</span></div>
 <div class="wrap">
@@ -249,13 +279,31 @@ crear('ch-tasa',barras(['Omar Castañeda','Felipe Neri','Salvador Torres','Rafae
   [96.1,61.3,23.0,17.7,0.9],['#2ec4b6','#2a3f5f','#2a3f5f','#2a3f5f','#2a3f5f'],
   'Interacciones totales como % de la audiencia propia',{sufijo:' %'}));
 
-// Contadores animados
-document.querySelectorAll('.num').forEach(el=>{
-  const fin=+el.dataset.count,ini=performance.now(),dur=1800;
+// Contadores animados, se repiten en bucle
+function contar(el){const fin=+el.dataset.count,ini=performance.now(),dur=2200;
   (function paso(t){const p=Math.min((t-ini)/dur,1),e=1-Math.pow(1-p,4);
     el.textContent=Math.round(fin*e).toLocaleString('es-MX');
-    if(p<1)requestAnimationFrame(paso)})(ini);
-});
+    if(p<1)requestAnimationFrame(paso)})(ini);}
+const nums=document.querySelectorAll('.num');
+nums.forEach(contar);
+setInterval(()=>nums.forEach(contar),7000);
+// Las graficas repiten su animacion mientras estan en pantalla
+setInterval(()=>{Object.values(charts).forEach(ch=>{
+  const r=ch.canvas.getBoundingClientRect();
+  if(r.top<innerHeight&&r.bottom>0){ch.reset();ch.update();}
+});},6500);
+// Puerta con contrasena (huella SHA-256)
+const HASH='784b42d4c303fd3618e25a8e9c6197b76cd714cdb562c047a00f02719096c0bc';
+async function abrir(){const v=document.getElementById('gate-pass').value;
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v));
+  const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(hex===HASH){sessionStorage.setItem('informe-ok','1');
+    document.getElementById('gate').style.display='none';nums.forEach(contar);}
+  else{const c=document.getElementById('gate-card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');
+    document.getElementById('gate-error').textContent='Contraseña incorrecta. Inténtalo de nuevo.';}}
+if(sessionStorage.getItem('informe-ok')==='1')document.getElementById('gate').style.display='none';
+document.getElementById('gate-btn').addEventListener('click',abrir);
+document.getElementById('gate-pass').addEventListener('keydown',e=>{if(e.key==='Enter')abrir()});
 // Aparición al hacer scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('section').forEach(s=>io.observe(s));
